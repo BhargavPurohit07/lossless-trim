@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Lossless Trim — trim videos without re-encoding. Original quality preserved. Free, open source, works offline on Windows, macOS, and Linux." />
+  <title>Lossless Trim — Trim videos without quality loss</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="hero">
+    <nav class="nav">
+      <a class="logo" href="#">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M4 6h12v12H4V6z" stroke="currentColor" stroke-width="2" />
+          <path d="M16 8l4-1v10l-4-1V8z" stroke="currentColor" stroke-width="2" />
+        </svg>
+        Lossless Trim
+      </a>
+      <div class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#download">Download</a>
+        <a href="https://github.com/BhargavPurohit07/lossless-trim" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </nav>
+
+    <div class="hero-content">
+      <p class="badge">Open source · MIT License</p>
+      <h1>Trim videos.<br />Keep every pixel.</h1>
+      <p class="subtitle">
+        A simple desktop app that cuts videos with FFmpeg stream copy —
+        no re-encoding, no quality loss, no upload. Everything stays on your machine.
+      </p>
+      <div class="cta">
+        <a class="btn btn-primary" href="#download">Download</a>
+        <a class="btn btn-secondary" href="https://github.com/BhargavPurohit07/lossless-trim" target="_blank" rel="noopener">View on GitHub</a>
+      </div>
+    </div>
+
+    <div class="hero-mockup">
+      <div class="mockup-window">
+        <div class="mockup-bar">
+          <span></span><span></span><span></span>
+        </div>
+        <div class="mockup-body">
+          <div class="mockup-video"></div>
+          <div class="mockup-timeline">
+            <div class="mockup-selected"></div>
+          </div>
+          <div class="mockup-controls">
+            <span></span><span></span>
+            <span class="mockup-export">Export — Lossless Copy</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section id="features" class="section">
+    <h2>Why Lossless Trim?</h2>
+    <p class="section-lead">Most editors re-encode by default. That means blurrier output, longer waits, and bigger files. We don't.</p>
+    <div class="grid">
+      <article class="card">
+        <div class="card-icon">⚡</div>
+        <h3>Zero quality loss</h3>
+        <p>Uses <code>-c copy</code> stream copy. Same codec, same bitrate, same pixels. Nothing is re-rendered.</p>
+      </article>
+      <article class="card">
+        <div class="card-icon">🔒</div>
+        <h3>100% offline</h3>
+        <p>Your files never leave your computer. No cloud, no account, no tracking.</p>
+      </article>
+      <article class="card">
+        <div class="card-icon">📱</div>
+        <h3>iPhone video support</h3>
+        <p>Handles HEVC .MOV files from iPhone with automatic preview generation and correct export.</p>
+      </article>
+      <article class="card">
+        <div class="card-icon">🎬</div>
+        <h3>Simple timeline</h3>
+        <p>Drag in/out handles, scrub with arrow keys, set points with I and O. Export in seconds.</p>
+      </article>
+      <article class="card">
+        <div class="card-icon">🪟</div>
+        <h3>Cross-platform</h3>
+        <p>Windows, macOS, and Linux. FFmpeg is bundled — no extra installs required.</p>
+      </article>
+      <article class="card">
+        <div class="card-icon">📖</div>
+        <h3>Open source</h3>
+        <p>MIT licensed. Fork it, read the code, build it yourself. Contributions welcome via issues and PRs.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section how">
+    <h2>How it works</h2>
+    <div class="steps">
+      <div class="step">
+        <span class="step-num">1</span>
+        <h3>Load a video</h3>
+        <p>Drag and drop or pick a file. Supports MP4, MOV, MKV, and more.</p>
+      </div>
+      <div class="step">
+        <span class="step-num">2</span>
+        <h3>Set trim points</h3>
+        <p>Use the timeline handles or keyboard shortcuts to mark in and out.</p>
+      </div>
+      <div class="step">
+        <span class="step-num">3</span>
+        <h3>Export losslessly</h3>
+        <p>FFmpeg copies only video and audio streams — no transcoding, original quality intact.</p>
+      </div>
+    </div>
+    <pre class="code-block"><code>ffmpeg -ss START -i input.mov -t DURATION \
+  -map 0:v:0 -map 0:a? -c copy output.mov</code></pre>
+  </section>
+
+  <section id="download" class="section download">
+    <h2>Download</h2>
+    <p class="section-lead">Grab the latest release for your platform from GitHub.</p>
+    <div class="download-grid">
+      <a class="download-card" href="https://github.com/BhargavPurohit07/lossless-trim/releases" target="_blank" rel="noopener">
+        <span class="platform">Windows</span>
+        <span class="detail">Installer &amp; portable .exe</span>
+        <span class="arrow">→</span>
+      </a>
+      <a class="download-card" href="https://github.com/BhargavPurohit07/lossless-trim/releases" target="_blank" rel="noopener">
+        <span class="platform">macOS</span>
+        <span class="detail">.dmg or build from source</span>
+        <span class="arrow">→</span>
+      </a>
+      <a class="download-card" href="https://github.com/BhargavPurohit07/lossless-trim/releases" target="_blank" rel="noopener">
+        <span class="platform">Linux</span>
+        <span class="detail">AppImage or build from source</span>
+        <span class="arrow">→</span>
+      </a>
+    </div>
+    <div class="build-from-source">
+      <h3>Build from source</h3>
+      <pre><code>git clone https://github.com/BhargavPurohit07/lossless-trim.git
+cd lossless-trim
+npm install
+npm run dev        # development
+npm run dist:win   # Windows installer</code></pre>
+    </div>
+  </section>
+
+  <section class="section shortcuts">
+    <h2>Keyboard shortcuts</h2>
+    <table>
+      <thead>
+        <tr><th>Key</th><th>Action</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><kbd>Space</kbd></td><td>Play / Pause</td></tr>
+        <tr><td><kbd>I</kbd> / <kbd>O</kbd></td><td>Set in / out point</td></tr>
+        <tr><td><kbd>←</kbd> <kbd>→</kbd></td><td>Scrub frame by frame</td></tr>
+        <tr><td><kbd>Shift</kbd> + <kbd>←</kbd> <kbd>→</kbd></td><td>Scrub 1 second</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <footer class="footer">
+    <p>
+      <a href="https://github.com/BhargavPurohit07/lossless-trim">GitHub</a> ·
+      <a href="https://github.com/BhargavPurohit07/lossless-trim/blob/main/LICENSE">MIT License</a> ·
+      <a href="https://github.com/BhargavPurohit07/lossless-trim/blob/main/CONTRIBUTING.md">Contributing</a>
+    </p>
+    <p class="copyright">© 2026 Bhargav Purohit</p>
+  </footer>
+</body>
+</html>

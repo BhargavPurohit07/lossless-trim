@@ -1,0 +1,79 @@
+{
+  "name": "lossless-trim",
+  "version": "1.0.0",
+  "description": "Trim videos without re-encoding — original quality preserved",
+  "license": "MIT",
+  "author": "Bhargav Purohit",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/BhargavPurohit07/lossless-trim.git"
+  },
+  "homepage": "https://bhargavpurohit07.github.io/lossless-trim/",
+  "bugs": {
+    "url": "https://github.com/BhargavPurohit07/lossless-trim/issues"
+  },
+  "main": "electron/main.js",
+  "scripts": {
+    "dev": "concurrently \"vite\" \"wait-on http://localhost:5173 && cross-env NODE_ENV=development electron .\"",
+    "build": "vite build",
+    "start": "electron .",
+    "prepare-binaries": "node scripts/prepare-binaries.js",
+    "pack": "npm run build && electron-builder --dir",
+    "dist": "npm run build && node scripts/prepare-binaries.js darwin && electron-builder",
+    "dist:win": "npm run build && node scripts/prepare-binaries.js win32 && electron-builder --win --x64"
+  },
+  "build": {
+    "appId": "com.losslesstrim.app",
+    "productName": "Lossless Trim",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*"
+    ],
+    "extraResources": [
+      {
+        "from": "bin",
+        "to": "bin"
+      }
+    ],
+    "mac": {
+      "category": "public.app-category.video",
+      "target": [
+        "dmg",
+        "zip"
+      ]
+    },
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    },
+    "linux": {
+      "target": [
+        "AppImage"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  },
+  "dependencies": {
+    "ffmpeg-static": "^5.2.0",
+    "ffprobe-static": "^3.1.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "concurrently": "^9.1.2",
+    "cross-env": "^7.0.3",
+    "electron": "^34.0.0",
+    "electron-builder": "^25.1.8",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "vite": "^6.0.7",
+    "wait-on": "^8.0.1"
+  }
+}

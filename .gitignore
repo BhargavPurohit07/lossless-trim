@@ -1,0 +1,7 @@
+node_modules/
+dist/
+release/
+bin/
+.tmp-ffmpeg/
+.DS_Store
+*.log
